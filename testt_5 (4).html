@@ -1,0 +1,1035 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Happy Birthday, Aurhel Alana ✦ A Star-Bound Wish</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+
+  @font-face {
+    font-family: 'Gladesia';
+    src: url('/Users/mac/Downloads/fontgladesia/Gladesia-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+  }
+
+  /* Versi Italic (Miring) */
+  @font-face {
+    font-family: 'Gladesia';
+    src: url('/Users/mac/Downloads/fontgladesia/Gladesia-Italic.woff') format('woff');
+    font-weight: normal;
+    font-style: italic;
+  }
+
+  /* ============================================================
+     TYPOGRAPHY CONTROL — edit these two lines to change fonts
+     ============================================================ */
+  :root{
+    --font-display: 'Gladesia', 'Cinzel', 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+    --font-body: 'Cormorant Garamond', 'Playfair Display', Georgia, serif;
+  }
+
+  :root{
+    --bg-void:      #06081c;
+    --bg-nebula:    #131a3f;
+    --bg-nebula-2:  #1c1440;
+    --panel:        rgba(198, 189, 255, 0.06);
+    --panel-border: rgba(212, 175, 55, 0.35);
+    --gold:         #d4af37;
+    --gold-soft:    #f0d78c;
+    --violet:       #8e7cc3;
+    --violet-soft:  #b9a9e8;
+    --star:         #f6f4ec;
+    --muted:        #a7a6c9;
+    --shadow-glow:  0 0 40px rgba(212,175,55,0.15);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color: transparent; }
+  html{ scroll-behavior:smooth; background:var(--bg-void); }
+
+  body{
+    font-family: var(--font-body);
+    background: var(--bg-void);
+    color: var(--star);
+    overflow-x:hidden;
+    line-height:1.5;
+    position:relative;
+    min-height:100vh;
+  }
+
+  h1,h2,h3, .display{
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
+    font-weight:600;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; cursor:pointer; }
+  img{ max-width:100%; display:block; }
+
+  ::selection{ background: var(--gold); color:#1a1330; }
+
+  /* ============ PARALLAX STAR BACKGROUND ============ */
+  .starfield{
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+    transform: translateZ(0);
+    background:
+      radial-gradient(ellipse 80% 60% at 50% -10%, rgba(142,124,195,0.25), transparent 60%),
+      radial-gradient(ellipse 60% 50% at 90% 110%, rgba(212,175,55,0.10), transparent 60%),
+      linear-gradient(180deg, #06081c 0%, #0b0f2b 40%, #131a3f 75%, #1c1440 100%);
+  }
+  .star-layer{
+    position:absolute;
+    inset:-10% -10%;
+    will-change: transform;
+    background-repeat: repeat;
+    transform: translate3d(0,0,0);
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  .star-layer.l1{
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, #fff, transparent),
+      radial-gradient(1px 1px at 90px 140px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 160px 60px, rgba(255,255,255,0.8), transparent),
+      radial-gradient(1px 1px at 230px 190px, #fff, transparent);
+    background-size: 260px 260px;
+    opacity:0.55;
+  }
+  .star-layer.l2{
+    background-image:
+      radial-gradient(2px 2px at 50px 80px, var(--gold-soft), transparent),
+      radial-gradient(1px 1px at 140px 20px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 200px 150px, #fff, transparent),
+      radial-gradient(1px 1px at 280px 90px, rgba(212,175,55,0.9), transparent);
+    background-size: 340px 340px;
+    opacity:0.45;
+  }
+  .star-layer.l3{
+    background-image:
+      radial-gradient(2.5px 2.5px at 100px 100px, #fff, transparent),
+      radial-gradient(1.5px 1.5px at 260px 40px, var(--violet-soft), transparent),
+      radial-gradient(1.5px 1.5px at 40px 220px, #fff, transparent);
+    background-size: 420px 420px;
+    opacity:0.35;
+    animation: twinkle 6s ease-in-out infinite;
+  }
+  @keyframes twinkle{
+    0%,100%{ opacity:0.35; }
+    50%{ opacity:0.6; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    html{ scroll-behavior:auto; }
+    .star-layer{ transform:none !important; }
+    .star-layer.l3{ animation:none; }
+  }
+
+  main, footer{ position:relative; z-index:1; }
+
+  .wrap{ max-width: 1080px; margin:0 auto; padding: 0 20px; }
+
+  /* ============ SHARED PANEL / SIGNATURE BRACKET STYLE ============ */
+  .bracket-panel{
+    position:relative;
+    background: var(--panel);
+    border: 1px solid rgba(212,175,55,0.18);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    border-radius: 4px;
+  }
+  .bracket-panel::before,
+  .bracket-panel::after,
+  .bracket-panel .bl,
+  .bracket-panel .br{
+    content:"";
+    position:absolute;
+    width:18px; height:18px;
+    border-color: var(--gold);
+    border-style: solid;
+    opacity:0.85;
+  }
+  .bracket-panel::before{ top:-1px; left:-1px; border-width:1.5px 0 0 1.5px; }
+  .bracket-panel::after{ top:-1px; right:-1px; border-width:1.5px 1.5px 0 0; }
+  .bracket-panel .bl{ bottom:-1px; left:-1px; border-width:0 0 1.5px 1.5px; }
+  .bracket-panel .br{ bottom:-1px; right:-1px; border-width:0 1.5px 1.5px 0; }
+
+  /* ============ NAV / EYEBROW ============ */
+  .eyebrow{
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--gold-soft);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:12px;
+  }
+  .eyebrow::before, .eyebrow::after{
+    content:"";
+    height:1px; width:32px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  /* ============ HERO — 3-layer stack ============
+     z-index 1: full-width idol image (bottom)
+     z-index 2: star / constellation overlay (middle, translucent)
+     z-index 3: text, headline, CTA (top)
+     ================================================ */
+.hero {
+  position: relative;
+  min-height: 100svh;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center; /* Tetap biarkan center secara vertikal */
+  padding: 90px 0 60px;    /* Padding samping diserahkan ke .wrap */
+}
+
+  /* Layer 1 — bottom: idol placeholder image, full-width/full-bleed */
+  .hero-bg{
+    position:absolute;
+    inset:0;
+    z-index:1;
+    overflow:hidden;
+  }
+  .hero-bg img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+  }
+  /* Sharp, in-focus copy of the photo — this is what actually frames the subject */
+  .hero-bg-main{
+    object-fit:cover;
+    object-position: center;
+    filter: saturate(1.05) brightness(0.62) contrast(1.05);
+    z-index:2;
+  }
+  /* Blurred clone behind it — only becomes visible on narrow screens once the
+     main photo switches to object-fit:contain, so no part of the subject is
+     ever cropped and there's no empty letterbox bar */
+  .hero-bg-blur{
+    object-fit:cover;
+    object-position: center;
+    filter: blur(35px) saturate(1.1) brightness(0.45);
+    transform: scale(1.2);
+    z-index:1;
+  }
+  /* Mobile now uses its own purpose-cropped photo via <picture>,
+     so it fills the hero the same way desktop does (object-fit: cover
+     from .hero-bg-main above) — no separate contain/letterbox override needed. */
+  /* soft gradient baked into the same bottom layer so the image reads as
+     one grounded background rather than a floating photo */
+  .hero-bg::after{
+    content:"";
+    position:absolute; inset:0;
+    z-index:3;
+    background:
+      linear-gradient(180deg, rgba(6,8,28,0.55) 0%, rgba(6,8,28,0.25) 35%, rgba(6,8,28,0.75) 78%, var(--bg-void) 100%),
+      radial-gradient(ellipse 70% 55% at 50% 45%, transparent 0%, rgba(6,8,28,0.35) 100%);
+  }
+
+  /* Layer 2 — middle: translucent stars / constellation pattern, sits over the photo */
+ .hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.8;
+  
+  /* LAYER 1: Bintang Kecil-Kecil (White) */
+  background-image:
+    radial-gradient(circle at 12% 18%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 24% 42%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 46% 30%, #fff 0.8px, transparent 0.8px),
+    radial-gradient(circle at 65% 15%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 88% 25%, #fff 1.2px, transparent 1.2px),
+    radial-gradient(circle at 15% 70%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 70% 75%, #fff 0.8px, transparent 0.8px);
+  
+  /* Menggunakan ukuran fixed & repeat agar bintang tetap bulat sempurna */
+  background-size: 350px 350px;
+  background-repeat: repeat;
+  animation: twinkleOne 4s ease-in-out infinite;
+}
+
+/* LAYER 2: Bintang Medium & Berwarna (Gold & Violet) */
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.85;
+
+  /* Memasukkan rasi bintang & bintang biasa dalam satu properti */
+  background-image:
+    /* Layer 1: Rasi Bintang (SVG) - Berada di paling depan */
+    url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" width="800" height="800" viewBox="0 0 800 800"><g stroke="%23ffffff" stroke-width="0.6" fill="none" opacity="0.5"><circle cx="100" cy="150" r="2" fill="%23fff"/><line x1="100" y1="150" x2="220" y2="100"/><circle cx="220" cy="100" r="1.5" fill="%23fff"/><line x1="220" y1="100" x2="280" y2="200"/><circle cx="280" cy="200" r="2" fill="%23fff"/><circle cx="600" cy="500" r="2" fill="%23fff"/><line x1="600" y1="500" x2="680" y2="580"/><circle cx="680" cy="580" r="1.5" fill="%23fff"/><line x1="680" y1="580" x2="550" y2="650"/><circle cx="550" cy="650" r="2" fill="%23fff"/><line x1="550" y1="650" x2="600" y2="500"/></g></svg>'),
+    /* Layer 2-8: Grid Bintang-bintang latar belakang */
+    radial-gradient(circle at 12% 18%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 24% 42%, #fff 1px, transparent 1px),
+    radial-gradient(circle at 46% 30%, #fff 0.8px, transparent 0.8px),
+    radial-gradient(circle at 70% 75%, #fff 0.8px, transparent 0.8px),
+    radial-gradient(circle at 33% 12%, var(--gold-soft, #ffe082) 1.5px, transparent 1.5px),
+    radial-gradient(circle at 58% 55%, #fff 1.5px, transparent 1.5px),
+    radial-gradient(circle at 92% 60%, var(--gold-soft, #ffe082) 1.5px, transparent 1.5px);
+
+  /* Menentukan ukuran masing-masing layer (Urutan harus sama dengan di atas) */
+  background-size:
+    800px 800px, /* Ukuran rasi bintang */
+    400px 400px, /* Sisa ke bawah adalah ukuran grid bintang biasa */
+    400px 400px,
+    400px 400px,
+    400px 400px,
+    400px 400px,
+    400px 400px,
+    400px 400px;
+    
+  background-repeat: repeat;
+  
+  /* Jalankan satu animasi tunggal untuk mengontrol semua layer */
+  animation: skyParallax 25s ease-in-out infinite;
+}
+
+/* TRIK PARALLAX & SHIMMER DALAM SATU ANIMASI */
+@keyframes skyParallax {
+  0%, 100% {
+    background-position:
+      0px 0px,          /* Rasi bintang posisi awal */
+      0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px, 0px 0px; /* Bintang biasa posisi awal */
+  }
+  50% {
+    background-position:
+      -40px -20px,      /* Rasi bintang bergeser jauh (Efek Parallax Bergerak) */
+      2px -3px, -1px 2px, 3px 1px, -2px -2px, 1px -1px, 2px 2px, -1px 1px; /* Bintang biasa cuma bergeser mikro (Efek Kelap-Kelip/Shimmer) */
+  }
+}
+
+  /* Layer 3 — top: all text, headline, CTA */
+  .hero-content {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; /* Mendorong semua elemen ke kiri */
+  text-align: left;        /* Memastikan teks rata kiri */
+  gap: 24px;               /* Jarak antar elemen sedikit diperlebar agar tidak sesak */
+  max-width: 680px;        /* Membatasi lebar layout kiri agar nyaman dibaca */
+}
+
+.hero h1 {
+  font-size: clamp(2.5rem, 8vw, 4.5rem);
+  color: var(--star);
+  /* Menyederhanakan text-shadow agar efek glow-nya lebih elegan dan tidak kotor */
+  text-shadow: 0 4px 12px rgba(0,0,0,0.5), 0 0 40px rgba(212,175,55,0.25);
+  line-height: 1.05; /* Sedikit lebih rapat khas headline modern */
+  font-weight: 800;
+}
+
+.hero .idol-name {
+  font-family: var(--font-display);
+  font-size: clamp(0.95rem, 3vw, 1.15rem);
+  color: var(--gold-soft);
+  letter-spacing: 0.18em; /* Ditambah agar memberikan kesan sinematik/editorial */
+  text-transform: uppercase;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.6);
+  margin-bottom: -8px;    /* Efek 'tight-coupling' dengan H1 di bawahnya */
+}
+
+.hero p.sub {
+  max-width: 520px;       /* Sedikit lebih lebar karena layout kiri punya ruang lebih */
+  color: var(--star);
+  font-size: 1.1rem;
+  line-height: 1.6;       /* Jarak antar baris lebih renggang untuk keterbacaan yang baik */
+  text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  opacity: 0.9;
+  /* Menghapus 'italic' agar terlihat lebih clean, diganti dengan optimasi opacity */
+}
+
+.cta-btn {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #1a1330;
+  background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+  border: none;
+  padding: 18px 38px;      /* Tombol sedikit lebih tebal dan kokoh */
+  border-radius: 12px;     /* Mengubah bentuk 'capsule' menjadi 'square-rounded' yang lebih modern */
+  box-shadow: 0 10px 25px rgba(212,175,55,0.2);
+  min-height: 54px;
+  /* Transisi menggunakan cubic-bezier untuk animasi yang lebih organik/snappy */
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.cta-btn:active { 
+  transform: scale(0.97); 
+}
+
+@media (hover: hover) {
+  .cta-btn:hover { 
+    transform: translateY(-3px); 
+    box-shadow: 0 14px 32px rgba(212,175,55,0.35); 
+  }
+}
+
+.scroll-hint {
+  margin-top: 16px;
+  font-size: 1.4rem;
+  color: var(--gold);
+  animation: bob 2s ease-in-out infinite;
+  opacity: 0.7;
+  align-self: flex-start; /* Memastikan indikator ikut merapat ke kiri */
+}
+
+@keyframes bob { 
+  0%, 100% { transform: translateY(0); } 
+  50% { transform: translateY(6px); } 
+}
+
+@media (prefers-reduced-motion: reduce) { 
+  .scroll-hint { animation: none; } 
+}
+
+  /* ============ HERO — MOBILE TEXT ALIGNMENT ============
+     Mobile now uses a full-face photo, so the copy is centered over it
+     instead of the desktop's left-aligned cinematic layout. */
+  @media (max-width: 760px){
+    .hero-content{
+      align-items: center;
+      text-align: center;
+      max-width: 100%;
+    }
+    .hero p.sub{
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .scroll-hint{
+      align-self: center;
+    }
+  }
+
+  /* ============ SECTION HEADERS ============ */
+  section{ padding: 70px 0; }
+  .section-head{
+    text-align:center;
+    margin-bottom: 40px;
+    margin-top: 40px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .section-head h2{
+    font-size: clamp(1.7rem, 5vw, 2.4rem);
+    color: var(--star);
+  }
+
+  /* ============ WISH BOARD ============ */
+  .wish-board{
+    display:flex;
+    flex-direction:column;
+    gap: 18px;
+  }
+  
+  /* Re-styling wish cards for a 'mading' (bulletin board) feel while keeping space vibes */
+  .wish-card.mading-card {
+    /* Base styling, replacing bracket-panel */
+    position: relative;
+    padding: 24px 22px 20px;
+    border-radius: 6px;
+    break-inside: avoid;
+    margin-bottom: 18px;
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(212,175,55,0.2); /* Warmer paper-like border */
+    
+    /* Background: Deep space-nebula with paper texture */
+    background: 
+      url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCIgdmlld0JveD0iMCAwIDQwIDQwIj48ZyBmaWxsLXJ1bGU9ImV2ZW5vZGQiPjxnIGZpbGw9IiNmZmYiIGZpbGwtb3BhY2l0eT0iMC4wMyI+PHBhdGggZD0iTTAgMGg0MHY0MEgwVjB6bTIwIDIwaDIwdjIwSDIWMjB6TTAgMjBoMjB2MjBIMFYyMHoyMCAwaDIwdjIwSDIwVjB6Ii8+PC9nPjwvZz48L3N2Zz4=') repeat, /* Fine noise texture */
+      linear-gradient(135deg, rgba(28, 20, 64, 0.4), rgba(19, 26, 63, 0.6)); /* Space Nebula gradient */
+    
+    /* Slight rotation for haphazard 'pinned' look */
+    transform: rotate(-1deg);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 2px 4px 12px rgba(0,0,0,0.4);
+  }
+  
+  .wish-card.mading-card:nth-child(even) { transform: rotate(1.2deg); }
+  .wish-card.mading-card:nth-child(3n) { transform: rotate(-0.8deg); }
+
+  @media (hover: hover) {
+    .wish-card.mading-card:hover {
+      transform: translateY(-2px) scale(1.01) rotate(0deg);
+      box-shadow: 4px 8px 20px rgba(212,175,55,0.25);
+    }
+  }
+
+  /* Paperclip pseudo-element — sits in the top corner, overlapping the
+     edge like a real clip pinning a slip of paper to a corkboard */
+  .wish-card.mading-card::after {
+    content: '';
+    position: absolute;
+    top: -13px;
+    right: 16px;
+    width: 22px;
+    height: 38px;
+    /* Bent-wire paperclip SVG, gold to match the constellation palette */
+    background: url('data:image/svg+xml;charset=utf-8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 70"><path d="M20 8a10 10 0 0 1 10 10v32a14 14 0 0 1-28 0V26a6 6 0 0 1 12 0v24" fill="none" stroke="%23f0d78c" stroke-width="4.5" stroke-linecap="round"/><path d="M20 8a10 10 0 0 1 10 10v32a14 14 0 0 1-28 0V26a6 6 0 0 1 12 0v24" fill="none" stroke="%23d4af37" stroke-width="2" stroke-linecap="round"/></svg>') no-repeat center center;
+    background-size: contain;
+    transform: rotate(9deg);
+    transform-origin: top center;
+    pointer-events: none;
+    filter: drop-shadow(0 3px 4px rgba(0,0,0,0.5));
+    z-index: 2;
+  }
+
+  .wish-card.mading-card:nth-child(even)::after { right: auto; left: 18px; transform: rotate(-7deg); }
+  .wish-card.mading-card:nth-child(3n)::after { transform: rotate(4deg); }
+
+  .wish-card .wish-name{
+    font-family: var(--font-display);
+    font-size: 0.9rem;
+    color: var(--gold-soft);
+    letter-spacing: 0.05em;
+    margin-bottom: 10px;
+    display:flex;
+    align-items:center;
+    gap:8px;
+  }
+  .wish-card .wish-name::before{ content:"✦"; font-size:0.8em; }
+  .wish-card p{
+    font-size: 1.15rem;
+    color: var(--star);
+    font-style: italic;
+    line-height:1.6;
+    padding-right: 10px;
+  }
+  .wish-card.new-wish{
+    animation: launch-in 0.6s ease-out;
+    border-color: rgba(212,175,55,0.7) !important;
+  }
+  @keyframes launch-in{
+    from{ opacity:0; transform: translateY(24px) scale(0.97) rotate(0deg); }
+    to{ opacity:1; transform: translateY(0) scale(1) rotate(-1deg); }
+  }
+
+  @media (min-width: 760px){
+    .wish-board{
+      column-count: 2;
+      column-gap: 18px;
+      display:block;
+    }
+  }
+  @media (min-width: 1040px){
+    .wish-board{ column-count: 3; }
+  }
+
+  /* ============ FORM ============ */
+  .form-panel{
+    max-width: 480px;
+    margin: 0 auto;
+    padding: 32px 24px 30px;
+  }
+  .field{ margin-bottom: 20px; }
+  .field label{
+    display:block;
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--violet-soft);
+    margin-bottom: 8px;
+  }
+  .field input, .field textarea{
+    width:100%;
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(168,167,201,0.3);
+    border-radius: 6px;
+    padding: 14px 14px;
+    color: var(--star);
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    min-height: 48px;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .field textarea{ min-height: 110px; resize: vertical; }
+  .field input::placeholder, .field textarea::placeholder{ color: rgba(167,166,201,0.55); }
+  .field input:focus, .field textarea:focus{
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(212,175,55,0.18);
+  }
+
+  .submit-btn{
+    width:100%;
+    font-family: var(--font-display);
+    font-size: 1rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color:#1a1330;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    border:none;
+    padding: 16px;
+    border-radius: 8px;
+    min-height: 52px;
+    box-shadow: 0 0 24px rgba(212,175,55,0.35);
+    transition: transform 0.2s ease;
+  }
+  .submit-btn:active{ transform: scale(0.98); }
+
+  .form-note{
+    text-align:center;
+    font-size:0.85rem;
+    color: var(--muted);
+    margin-top:14px;
+    min-height: 1.2em;
+    font-style:italic;
+  }
+
+  /* ============ FOOTER ============ */
+  footer{
+    padding: 40px 20px 50px;
+    text-align:center;
+    border-top: 1px solid rgba(212,175,55,0.15);
+    margin-top: 40px;
+  }
+  footer p{
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+    margin-bottom: 18px;
+  }
+  .social-row{
+    display:flex;
+    justify-content:center;
+    gap: 20px;
+  }
+  .social-row a{
+    width: 42px; height: 42px;
+    border-radius: 50%;
+    border: 1px solid rgba(212,175,55,0.35);
+    display:flex; align-items:center; justify-content:center;
+    color: var(--gold-soft);
+    transition: background 0.2s ease, transform 0.2s ease;
+  }
+  .social-row a:active{ transform: scale(0.92); }
+  @media (hover:hover){
+    .social-row a:hover{ background: rgba(212,175,55,0.12); transform: translateY(-2px); }
+  }
+  .social-row svg{ width:18px; height:18px; fill:currentColor; }
+
+  @media (min-width: 760px){
+    .hero{ padding-top: 60px; }
+    section{ padding: 100px 0; }
+  }
+
+  /* ============ PAGE LOADER (minimal star, ~0.5s) ============ */
+  .page-loader{
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg-void);
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+  }
+  .page-loader.is-hidden{
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .page-loader .loader-mark{
+    width: 46px;
+    height: 46px;
+    color: var(--gold-soft);
+    animation: loader-pulse 1s ease-in-out infinite;
+  }
+  .page-loader svg{ width:100%; height:100%; display:block; }
+  @keyframes loader-pulse{
+    0%,100%{ transform: scale(0.82) rotate(0deg); opacity:0.55; }
+    50%{ transform: scale(1.05) rotate(10deg); opacity:1; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .page-loader .loader-mark{ animation:none; opacity:0.9; }
+  }
+
+  /* ============ WISH-SENT MODAL ============ */
+  .wish-modal-overlay{
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: rgba(6,8,28,0.72);
+    backdrop-filter: blur(5px);
+    -webkit-backdrop-filter: blur(5px);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+  }
+  .wish-modal-overlay.is-open{ opacity:1; visibility:visible; }
+  .wish-modal{
+    width: 100%;
+    max-width: 360px;
+    text-align: center;
+    padding: 38px 28px 30px;
+    background: linear-gradient(160deg, rgba(28,20,64,0.96), rgba(19,26,63,0.98));
+    transform: translateY(14px) scale(0.96);
+    transition: transform 0.35s cubic-bezier(0.16,1,0.3,1);
+  }
+  .wish-modal-overlay.is-open .wish-modal{ transform: translateY(0) scale(1); }
+  .wish-modal-icon{
+    font-size: 1.9rem;
+    color: var(--gold-soft);
+    margin-bottom: 14px;
+    animation: modal-twinkle 1.6s ease-in-out infinite;
+  }
+  @keyframes modal-twinkle{
+    0%,100%{ opacity:0.7; transform:scale(1); }
+    50%{ opacity:1; transform:scale(1.15); }
+  }
+  .wish-modal h3{
+    font-size: 1.3rem;
+    color: var(--star);
+    margin-bottom: 12px;
+  }
+  .wish-modal p{
+    color: var(--muted);
+    font-size: 1.05rem;
+    line-height: 1.6;
+    margin-bottom: 24px;
+  }
+  .wish-modal-close{
+    font-family: var(--font-display);
+    font-size: 0.85rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #1a1330;
+    background: linear-gradient(135deg, var(--gold-soft), var(--gold));
+    border: none;
+    padding: 13px 34px;
+    border-radius: 8px;
+    min-height: 46px;
+    box-shadow: 0 0 20px rgba(212,175,55,0.3);
+  }
+  @media (prefers-reduced-motion: reduce){
+    .wish-modal-icon{ animation:none; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="loader-mark">
+      <svg viewBox="0 0 100 100">
+        <path d="M50 2 C53 34 42 45 98 50 C42 55 53 66 50 98 C47 66 58 55 2 50 C58 45 47 34 50 2 Z" fill="currentColor"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="starfield" aria-hidden="true">
+    <div class="star-layer l1" data-speed="0.03"></div>
+    <div class="star-layer l2" data-speed="0.07"></div>
+    <div class="star-layer l3" data-speed="-0.05"></div>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <!-- Layer stack: 1) .hero-bg (idol image, bottom) 2) .hero-stars (constellation overlay, middle) 3) .hero-content (text/CTA, top) -->
+ <!-- ============ HERO ============ -->
+<section class="hero">
+
+  <!-- Layer 1 (bottom) — separate desktop vs. mobile source images.
+       Swap the two file paths below for your desktop and mobile photos. -->
+<div class="hero-bg" aria-hidden="true">
+    <picture>
+      <source media="(max-width: 760px)" srcset="lanamobile.jpg">
+      <img class="hero-bg-blur" src="G8IU5-TaUAASIF0.jpeg" alt="" aria-hidden="true">
+    </picture>
+    <picture>
+      <source media="(max-width: 760px)" srcset="lanamobile.jpg">
+      <img class="hero-bg-main" src="G8IU5-TaUAASIF0.jpeg" alt="Aurhel Alana">
+    </picture>
+  </div>
+
+  <!-- Layer 2 (middle) -->
+  <div class="hero-stars" aria-hidden="true"></div>
+
+  <!-- Layer 3 (top): SEKARANG DIBUNGKUS KELAS .wrap -->
+  <div class="wrap" style="width: 100%;">
+    <div class="hero-content">
+      <span class="eyebrow">A Transmission From Earth</span>
+      <h1>Happy Birthday!</h1>
+      <p class="idol-name">Aurhel Alana</p>
+      <p class="sub">Tonight, every constellation is aligned in your honor. Send your wish across the dark, and let it drift among her stars.</p>
+      <a href="#wish-form" class="cta-btn">✦ Launch Your Wish</a>
+      <div class="scroll-hint" aria-hidden="true">⌄</div>
+    </div>
+  </div>
+
+</section>
+
+    <!-- ============ WISH BOARD ============ -->
+    <section id="wish-board-section" class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Signals Received</span>
+        <h2>The Wish Board</h2>
+      </div>
+      <div class="wish-board" id="wishBoard">
+        <!-- wish cards injected here -->
+      </div>
+    </section>
+
+    <!-- ============ FORM ============ -->
+    <section id="wish-form" class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">Open Channel</span>
+        <h2>Send a Wish to Space</h2>
+      </div>
+
+      <form class="bracket-panel form-panel" id="wishForm" novalidate>
+        <span class="bl"></span><span class="br"></span>
+
+        <div class="field">
+          <label for="fanName">Your Name / Twitter Handle</label>
+          <input type="text" id="fanName" name="fanName" placeholder="@stargazer" autocomplete="off" required>
+        </div>
+
+        <div class="field">
+          <label for="fanWish">Your Birthday Wish</label>
+          <textarea id="fanWish" name="fanWish" placeholder="Wishing you skies full of light, Aurhel..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn">✦ Send Wish to Space</button>
+        <p class="form-note" id="formNote">&nbsp;</p>
+      </form>
+    </section>
+  </main>
+
+  <div class="wish-modal-overlay" id="wishModalOverlay" aria-hidden="true">
+    <div class="wish-modal bracket-panel" role="dialog" aria-modal="true" aria-labelledby="wishModalTitle">
+      <span class="bl"></span><span class="br"></span>
+      <div class="wish-modal-icon" aria-hidden="true">✦</div>
+      <h3 id="wishModalTitle">Wish Sent to Space</h3>
+      <p>Your message is now drifting among the stars, carried across the dark toward Aurhel.</p>
+      <button type="button" class="wish-modal-close" id="wishModalClose">Close</button>
+    </div>
+  </div>
+
+  <footer>
+    <p>Made with love by fans, under the same sky</p>
+    <div class="social-row">
+      <a href="#" aria-label="X / Twitter" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M18.9 2H22l-7.6 8.7L23.3 22h-7l-5.5-7.2L4.5 22H1.4l8.1-9.3L1 2h7.2l5 6.6L18.9 2zm-1.2 18h1.7L7.4 4H5.6L17.7 20z"/></svg>
+      </a>
+      <a href="#" aria-label="Instagram" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.2.06 2 .25 2.4.42a4.9 4.9 0 0 1 1.8 1.16c.5.5.9 1.1 1.16 1.8.17.4.36 1.2.42 2.4.06 1.3.07 1.7.07 4.9s0 3.6-.07 4.9c-.06 1.2-.25 2-.42 2.4a4.9 4.9 0 0 1-1.16 1.8c-.5.5-1.1.9-1.8 1.16-.4.17-1.2.36-2.4.42-1.3.06-1.7.07-4.9.07s-3.6 0-4.9-.07c-1.2-.06-2-.25-2.4-.42a4.9 4.9 0 0 1-1.8-1.16 4.9 4.9 0 0 1-1.16-1.8c-.17-.4-.36-1.2-.42-2.4C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.9c.06-1.2.25-2 .42-2.4A4.9 4.9 0 0 1 3.85 3c.5-.5 1.1-.9 1.8-1.16.4-.17 1.2-.36 2.4-.42C9.35 2.2 9.75 2.2 12 2.2zm0 1.8c-3.15 0-3.52 0-4.76.07-1 .05-1.5.2-1.86.34-.47.18-.8.4-1.15.75-.35.35-.57.68-.75 1.15-.14.36-.3.87-.34 1.86C3.07 8.4 3.07 8.77 3.07 12s0 3.6.06 4.83c.05 1 .2 1.5.34 1.86.18.47.4.8.75 1.15.35.35.68.57 1.15.75.36.14.87.3 1.86.34 1.24.06 1.61.07 4.76.07s3.52 0 4.76-.07c1-.05 1.5-.2 1.86-.34.47-.18.8-.4 1.15-.75.35-.35.57-.68.75-1.15.14-.36.3-.87.34-1.86.06-1.24.07-1.61.07-4.83s0-3.6-.07-4.83c-.05-1-.2-1.5-.34-1.86a3.1 3.1 0 0 0-.75-1.15 3.1 3.1 0 0 0-1.15-.75c-.36-.14-.87-.3-1.86-.34C15.52 4 15.15 4 12 4zm0 3.4a4.6 4.6 0 1 1 0 9.2 4.6 4.6 0 0 1 0-9.2zm0 1.8a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6zm5.8-1.98a1.08 1.08 0 1 1-2.15 0 1.08 1.08 0 0 1 2.15 0z"/></svg>
+      </a>
+      <a href="#" aria-label="YouTube" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24"><path d="M23 12s0-3.4-.43-5a3 3 0 0 0-2.1-2.1C18.9 4.4 12 4.4 12 4.4s-6.9 0-8.47.5A3 3 0 0 0 1.43 7C1 8.6 1 12 1 12s0 3.4.43 5a3 3 0 0 0 2.1 2.1c1.57.5 8.47.5 8.47.5s6.9 0 8.47-.5a3 3 0 0 0 2.1-2.1c.43-1.6.43-5 .43-5zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>
+      </a>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- Luxury slow-eased smooth scroll for internal anchor links ----------
+    // Replaces the browser's default (fast, linear-ish) smooth scroll with a
+    // longer, eased glide — applies to both mobile and desktop.
+    (function(){
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if(reduceMotion) return;
+
+      var DURATION = 1400; // ms — slower than native smooth scroll for a "luxury" feel
+
+      function easeInOutCubic(t){
+        return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+      }
+
+      function animateScrollTo(targetY){
+        var startY = window.scrollY;
+        var diff = targetY - startY;
+        if(Math.abs(diff) < 1) return;
+        var startTime = null;
+
+        function step(timestamp){
+          if(startTime === null) startTime = timestamp;
+          var elapsed = timestamp - startTime;
+          var progress = Math.min(elapsed / DURATION, 1);
+          var eased = easeInOutCubic(progress);
+          // behavior:'instant' avoids the browser's own CSS smooth-scroll
+          // fighting with this manual per-frame animation
+          window.scrollTo({ top: startY + diff * eased, left: 0, behavior: 'instant' });
+          if(progress < 1){
+            requestAnimationFrame(step);
+          }
+        }
+        requestAnimationFrame(step);
+      }
+
+      document.querySelectorAll('a[href^="#"]').forEach(function(link){
+        link.addEventListener('click', function(e){
+          var href = link.getAttribute('href');
+          if(!href || href.length < 2) return;
+          var target;
+          try{ target = document.querySelector(href); } catch(err){ return; }
+          if(!target) return;
+
+          e.preventDefault();
+          var targetY = target.getBoundingClientRect().top + window.scrollY;
+          animateScrollTo(targetY);
+        });
+      });
+    })();
+
+    // ---------- Minimal star loader (shown for at least 0.5s on page open) ----------
+    (function(){
+      var loader = document.getElementById('pageLoader');
+      if(!loader) return;
+      var minTime = 500;
+      var start = Date.now();
+
+      function hideLoader(){
+        var elapsed = Date.now() - start;
+        var wait = Math.max(minTime - elapsed, 0);
+        setTimeout(function(){
+          loader.classList.add('is-hidden');
+          setTimeout(function(){ loader.remove(); }, 400);
+        }, wait);
+      }
+
+      if(document.readyState === 'complete'){
+        hideLoader();
+      } else {
+        window.addEventListener('load', hideLoader);
+      }
+    })();
+
+    // ---------- Lightweight parallax (rAF-throttled, GPU-accelerated) ----------
+    (function(){
+      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var layers = Array.prototype.slice.call(document.querySelectorAll('.star-layer'));
+      if(reduceMotion || !layers.length) return;
+
+      var ticking = false;
+      function update(){
+        var y = window.scrollY;
+        layers.forEach(function(layer){
+          var speed = parseFloat(layer.getAttribute('data-speed')) || 0;
+          layer.style.transform = 'translate3d(0,' + (y * speed) + 'px,0)';
+        });
+        ticking = false;
+      }
+      window.addEventListener('scroll', function(){
+        if(!ticking){
+          window.requestAnimationFrame(update);
+          ticking = true;
+        }
+      }, { passive: true });
+    })();
+
+    // ---------- Wish-sent confirmation modal ----------
+    (function(){
+      var overlay = document.getElementById('wishModalOverlay');
+      var closeBtn = document.getElementById('wishModalClose');
+      if(!overlay || !closeBtn) return;
+
+      function openModal(){
+        overlay.classList.add('is-open');
+        overlay.setAttribute('aria-hidden', 'false');
+      }
+      function closeModal(){
+        overlay.classList.remove('is-open');
+        overlay.setAttribute('aria-hidden', 'true');
+      }
+
+      closeBtn.addEventListener('click', closeModal);
+      overlay.addEventListener('click', function(e){
+        if(e.target === overlay) closeModal();
+      });
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape') closeModal();
+      });
+
+      window.openWishModal = openModal;
+    })();
+
+    // ---------- Wish board seed data + submission ----------
+    (function(){
+      var board = document.getElementById('wishBoard');
+      var form = document.getElementById('wishForm');
+      var note = document.getElementById('formNote');
+
+      var seedWishes = [
+        { name: '@lunar.hymn', wish: 'Every year you shine brighter than the last. Happy birthday, Aurhel — may this orbit bring you nothing but soft light.' },
+        { name: '@starboundkiri', wish: 'I hope today feels like floating. Thank you for being our favorite constellation to follow.' },
+        { name: 'Mireille', wish: 'You once said the stars keep us company on hard nights. Tonight, we\'re keeping you company instead. Happy birthday!' },
+        { name: '@nightglass_fan', wish: 'From one small corner of the galaxy to you: thank you for existing. Have the most beautiful year, Aurhel.' },
+        { name: '@comet.tail', wish: 'May your birthday be full of quiet joy and loud celebration in equal measure. We love you endlessly.' },
+        { name: 'Odessa R.', wish: 'Wishing you rest, laughter, and a year that treats you as gently as you\'ve treated us.' }
+      ];
+
+      function createCard(name, wish, isNew){
+        var card = document.createElement('div');
+        // Now using mading-card class, not bracket-panel
+        card.className = 'wish-card mading-card' + (isNew ? ' new-wish' : '');
+        card.innerHTML =
+          // Bracket spans removed as they don't fit the 'paper' vibe
+          '<div class="wish-name"></div>' +
+          '<p></p>';
+        card.querySelector('.wish-name').textContent = name;
+        card.querySelector('p').textContent = wish;
+        return card;
+      }
+
+      seedWishes.forEach(function(w){
+        board.appendChild(createCard(w.name, w.wish, false));
+      });
+
+      form.addEventListener('submit', function(e){
+        e.preventDefault();
+        var nameEl = document.getElementById('fanName');
+        var wishEl = document.getElementById('fanWish');
+        var name = nameEl.value.trim();
+        var wish = wishEl.value.trim();
+
+        if(!name || !wish){
+          note.textContent = 'Please fill in both fields before launching your wish.';
+          return;
+        }
+
+        var card = createCard(name, wish, true);
+        board.insertBefore(card, board.firstChild);
+
+        nameEl.value = '';
+        wishEl.value = '';
+        note.textContent = '\u00A0';
+
+        if(typeof window.openWishModal === 'function'){
+          window.openWishModal();
+        }
+
+        document.getElementById('wish-board-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    })();
+  </script>
+</body>
+</html>
