@@ -11,15 +11,18 @@
 
   @font-face {
     font-family: 'Gladesia';
-    src: url('/Users/mac/Downloads/fontgladesia/Gladesia-Regular.woff') format('woff');
+    src: url('fontgladesia/Gladesia-Regular.woff2') format('woff2'),
+         url('fontgladesia/Gladesia-Regular.woff') format('woff'),
+         url('fontgladesia/Gladesia-Regular.otf') format('opentype');
     font-weight: normal;
     font-style: normal;
   }
 
-  /* Versi Italic (Miring) */
   @font-face {
     font-family: 'Gladesia';
-    src: url('/Users/mac/Downloads/fontgladesia/Gladesia-Italic.woff') format('woff');
+    src: url('fontgladesia/Gladesia-Italic.woff2') format('woff2'),
+         url('fontgladesia/Gladesia-Italic.woff') format('woff'),
+         url('fontgladesia/Gladesia-Italic.otf') format('opentype');
     font-weight: normal;
     font-style: italic;
   }
@@ -851,106 +854,109 @@
   </footer>
 
   <script>
-    // ---------- Luxury slow-eased smooth scroll for internal anchor links ----------
-    // Replaces the browser's default (fast, linear-ish) smooth scroll with a
-    // longer, eased glide — applies to both mobile and desktop.
     (function(){
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      if(reduceMotion) return;
+      const hasReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (hasReducedMotion) return;
 
-      var DURATION = 1400; // ms — slower than native smooth scroll for a "luxury" feel
+      const SCROLL_DURATION = 1400;
 
       function easeInOutCubic(t){
         return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
       }
 
       function animateScrollTo(targetY){
-        var startY = window.scrollY;
-        var diff = targetY - startY;
-        if(Math.abs(diff) < 1) return;
-        var startTime = null;
+        const startY = window.scrollY;
+        const distance = targetY - startY;
+        if (Math.abs(distance) < 1) return;
+        let startTime = null;
 
-        function step(timestamp){
-          if(startTime === null) startTime = timestamp;
-          var elapsed = timestamp - startTime;
-          var progress = Math.min(elapsed / DURATION, 1);
-          var eased = easeInOutCubic(progress);
-          // behavior:'instant' avoids the browser's own CSS smooth-scroll
-          // fighting with this manual per-frame animation
-          window.scrollTo({ top: startY + diff * eased, left: 0, behavior: 'instant' });
-          if(progress < 1){
-            requestAnimationFrame(step);
+        function scrollStep(timestamp){
+          if (startTime === null) startTime = timestamp;
+          const elapsed = timestamp - startTime;
+          const progress = Math.min(elapsed / SCROLL_DURATION, 1);
+          const easedProgress = easeInOutCubic(progress);
+          
+          window.scrollTo({ 
+            top: startY + distance * easedProgress, 
+            left: 0, 
+            behavior: 'instant' 
+          });
+
+          if (progress < 1){
+            requestAnimationFrame(scrollStep);
           }
         }
-        requestAnimationFrame(step);
+        requestAnimationFrame(scrollStep);
       }
 
       document.querySelectorAll('a[href^="#"]').forEach(function(link){
         link.addEventListener('click', function(e){
-          var href = link.getAttribute('href');
-          if(!href || href.length < 2) return;
-          var target;
-          try{ target = document.querySelector(href); } catch(err){ return; }
-          if(!target) return;
+          const href = link.getAttribute('href');
+          if (!href || href.length < 2) return;
+          let target;
+          try { 
+            target = document.querySelector(href); 
+          } catch(err) { 
+            return; 
+          }
+          if (!target) return;
 
           e.preventDefault();
-          var targetY = target.getBoundingClientRect().top + window.scrollY;
+          const targetY = target.getBoundingClientRect().top + window.scrollY;
           animateScrollTo(targetY);
         });
       });
     })();
 
-    // ---------- Minimal star loader (shown for at least 0.5s on page open) ----------
     (function(){
-      var loader = document.getElementById('pageLoader');
-      if(!loader) return;
-      var minTime = 500;
-      var start = Date.now();
+      const loader = document.getElementById('pageLoader');
+      if (!loader) return;
+      const MIN_LOAD_TIME = 500;
+      const startTime = Date.now();
 
       function hideLoader(){
-        var elapsed = Date.now() - start;
-        var wait = Math.max(minTime - elapsed, 0);
+        const elapsed = Date.now() - startTime;
+        const delay = Math.max(MIN_LOAD_TIME - elapsed, 0);
         setTimeout(function(){
           loader.classList.add('is-hidden');
           setTimeout(function(){ loader.remove(); }, 400);
-        }, wait);
+        }, delay);
       }
 
-      if(document.readyState === 'complete'){
+      if (document.readyState === 'complete'){
         hideLoader();
       } else {
         window.addEventListener('load', hideLoader);
       }
     })();
 
-    // ---------- Lightweight parallax (rAF-throttled, GPU-accelerated) ----------
     (function(){
-      var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      var layers = Array.prototype.slice.call(document.querySelectorAll('.star-layer'));
-      if(reduceMotion || !layers.length) return;
+      const hasReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const layers = Array.prototype.slice.call(document.querySelectorAll('.star-layer'));
+      if (hasReducedMotion || !layers.length) return;
 
-      var ticking = false;
-      function update(){
-        var y = window.scrollY;
+      let isTicking = false;
+      function updateParallax(){
+        const scrollY = window.scrollY;
         layers.forEach(function(layer){
-          var speed = parseFloat(layer.getAttribute('data-speed')) || 0;
-          layer.style.transform = 'translate3d(0,' + (y * speed) + 'px,0)';
+          const speed = parseFloat(layer.getAttribute('data-speed')) || 0;
+          layer.style.transform = 'translate3d(0,' + (scrollY * speed) + 'px,0)';
         });
-        ticking = false;
+        isTicking = false;
       }
+
       window.addEventListener('scroll', function(){
-        if(!ticking){
-          window.requestAnimationFrame(update);
-          ticking = true;
+        if (!isTicking){
+          window.requestAnimationFrame(updateParallax);
+          isTicking = true;
         }
       }, { passive: true });
     })();
 
-    // ---------- Wish-sent confirmation modal ----------
     (function(){
-      var overlay = document.getElementById('wishModalOverlay');
-      var closeBtn = document.getElementById('wishModalClose');
-      if(!overlay || !closeBtn) return;
+      const overlay = document.getElementById('wishModalOverlay');
+      const closeBtn = document.getElementById('wishModalClose');
+      if (!overlay || !closeBtn) return;
 
       function openModal(){
         overlay.classList.add('is-open');
@@ -963,22 +969,21 @@
 
       closeBtn.addEventListener('click', closeModal);
       overlay.addEventListener('click', function(e){
-        if(e.target === overlay) closeModal();
+        if (e.target === overlay) closeModal();
       });
       document.addEventListener('keydown', function(e){
-        if(e.key === 'Escape') closeModal();
+        if (e.key === 'Escape') closeModal();
       });
 
       window.openWishModal = openModal;
     })();
 
-    // ---------- Wish board seed data + submission ----------
     (function(){
-      var board = document.getElementById('wishBoard');
-      var form = document.getElementById('wishForm');
-      var note = document.getElementById('formNote');
+      const board = document.getElementById('wishBoard');
+      const form = document.getElementById('wishForm');
+      const formNote = document.getElementById('formNote');
 
-      var seedWishes = [
+      const seedWishes = [
         { name: '@lunar.hymn', wish: 'Every year you shine brighter than the last. Happy birthday, Aurhel — may this orbit bring you nothing but soft light.' },
         { name: '@starboundkiri', wish: 'I hope today feels like floating. Thank you for being our favorite constellation to follow.' },
         { name: 'Mireille', wish: 'You once said the stars keep us company on hard nights. Tonight, we\'re keeping you company instead. Happy birthday!' },
@@ -987,12 +992,10 @@
         { name: 'Odessa R.', wish: 'Wishing you rest, laughter, and a year that treats you as gently as you\'ve treated us.' }
       ];
 
-      function createCard(name, wish, isNew){
-        var card = document.createElement('div');
-        // Now using mading-card class, not bracket-panel
+      function createWishCard(name, wish, isNew){
+        const card = document.createElement('div');
         card.className = 'wish-card mading-card' + (isNew ? ' new-wish' : '');
         card.innerHTML =
-          // Bracket spans removed as they don't fit the 'paper' vibe
           '<div class="wish-name"></div>' +
           '<p></p>';
         card.querySelector('.wish-name').textContent = name;
@@ -1001,29 +1004,29 @@
       }
 
       seedWishes.forEach(function(w){
-        board.appendChild(createCard(w.name, w.wish, false));
+        board.appendChild(createWishCard(w.name, w.wish, false));
       });
 
       form.addEventListener('submit', function(e){
         e.preventDefault();
-        var nameEl = document.getElementById('fanName');
-        var wishEl = document.getElementById('fanWish');
-        var name = nameEl.value.trim();
-        var wish = wishEl.value.trim();
+        const nameInput = document.getElementById('fanName');
+        const wishInput = document.getElementById('fanWish');
+        const name = nameInput.value.trim();
+        const wish = wishInput.value.trim();
 
-        if(!name || !wish){
-          note.textContent = 'Please fill in both fields before launching your wish.';
+        if (!name || !wish){
+          formNote.textContent = 'Please fill in both fields before launching your wish.';
           return;
         }
 
-        var card = createCard(name, wish, true);
+        const card = createWishCard(name, wish, true);
         board.insertBefore(card, board.firstChild);
 
-        nameEl.value = '';
-        wishEl.value = '';
-        note.textContent = '\u00A0';
+        nameInput.value = '';
+        wishInput.value = '';
+        formNote.textContent = '\u00A0';
 
-        if(typeof window.openWishModal === 'function'){
+        if (typeof window.openWishModal === 'function'){
           window.openWishModal();
         }
 
